@@ -10,37 +10,113 @@
 
 ## Tartalomjegyzék
 
-1. Bevezetés
-2. Tesztelési keretrendszer és környezet
-3. Tesztkonfigurációs fájlok
-4. Egységtesztek (Unit tesztek)
-   - 4.1. API szolgáltatás tesztek
-   - 4.2. Akciós ár számítási logika
-5. React komponens tesztek
-   - 5.1. Főoldal komponens
-   - 5.2. Fejléc komponens
-   - 5.3. Lábléc komponens
-   - 5.4. Kosár komponens
-   - 5.5. Rendelések komponens
-   - 5.6. Kategória oldal komponens
-   - 5.7. Terméklista komponens
-   - 5.8. Admin elrendezés komponens
-6. React kontextus tesztek
-   - 6.1. Kosár kontextus
-   - 6.2. Hitelesítés kontextus
-   - 6.3. Kedvencek kontextus
-7. Integrációs tesztek – Backend REST API
-   - 7.1. Kategóriák API
-   - 7.2. Termékek API
-   - 7.3. Vélemények API
-   - 7.4. Kuponok API
-   - 7.5. Hitelesítés API
-8. Teszteredmények összesítése
-9. Összegzés
+1. A projekt bemutatása
+   - 1.1. A weboldal célja és elérhetősége
+   - 1.2. Főbb funkciók
+   - 1.3. Alkalmazott technológiák
+   - 1.4. A csapat és munkamegosztás
+2. Bevezetés a teszteléshez
+3. Tesztelési keretrendszer és környezet
+4. Tesztkonfigurációs fájlok
+5. Egységtesztek (Unit tesztek)
+   - 5.1. API szolgáltatás tesztek
+   - 5.2. Akciós ár számítási logika
+6. React komponens tesztek
+   - 6.1. Főoldal komponens
+   - 6.2. Fejléc komponens
+   - 6.3. Lábléc komponens
+   - 6.4. Kosár komponens
+   - 6.5. Rendelések komponens
+   - 6.6. Kategória oldal komponens
+   - 6.7. Terméklista komponens
+   - 6.8. Admin elrendezés komponens
+7. React kontextus tesztek
+   - 7.1. Kosár kontextus
+   - 7.2. Hitelesítés kontextus
+   - 7.3. Kedvencek kontextus
+8. Integrációs tesztek – Backend REST API
+   - 8.1. Kategóriák API
+   - 8.2. Termékek API
+   - 8.3. Vélemények API
+   - 8.4. Kuponok API
+   - 8.5. Hitelesítés API
+9. Teszteredmények összesítése
+10. Összegzés
 
 ---
 
-## 1. Bevezetés
+## 1. A projekt bemutatása
+
+### 1.1. A weboldal célja és elérhetősége
+
+A **Kisállat Webshop** egy teljes körű webes áruház kisállatok és kisállat-kiegészítők értékesítésére. A weboldal elérhető az alábbi címen:
+
+🔗 **https://kisallatwebshopproject.hu**
+
+Az alkalmazás lehetővé teszi a felhasználók számára, hogy kisállatokat és kapcsolódó termékeket böngésszenek, kosárba helyezzenek, rendelést adjanak le, valamint véleményt írjanak a termékekről. Az adminisztrátorok számára egy külön admin felület áll rendelkezésre a termékek, kategóriák, rendelések, felhasználók és kuponok kezelésére.
+
+### 1.2. Főbb funkciók
+
+**Felhasználói funkciók:**
+
+- **Regisztráció és bejelentkezés** – felhasználói fiók létrehozása, bejelentkezés JWT token alapú hitelesítéssel
+- **Elfelejtett jelszó** – jelszó-visszaállítás EmailJS integrációval
+- **Termékek böngészése** – kategóriák és alkategóriák szerinti szűrés (Kutyák, Macskák, Halak, Madarak, Hüllők, Rágcsálók)
+- **Termékkeresés** – keresés név, leírás és kategória alapján
+- **Kosárkezelés** – termékek hozzáadása, mennyiség módosítása, törlés, összesítő
+- **Kedvencek** – termékek kedvencekhez adása és eltávolítása
+- **Rendelés leadása** – szállítási adatok megadása, kuponkód beváltása, rendelés véglegesítése
+- **Rendelések megtekintése** – korábbi rendelések listázása és részleteinek megtekintése
+- **Vélemények** – termékértékelés írása és olvasása csillagos értékeléssel
+- **Kuponok** – kedvezménykuponok megtekintése és beváltása rendeléskor
+- **Galéria** – termékképek böngészése
+- **Tippek és tanácsok** – kisállattartási útmutatók
+
+**Admin funkciók:**
+
+- **Termékkezelés** – termékek hozzáadása, szerkesztése, törlése, képfeltöltés
+- **Kategóriakezelés** – főkategóriák és alkategóriák létrehozása, törlése
+- **Felhasználókezelés** – felhasználók listázása, admin jogosultság kezelése
+- **Rendeléskezelés** – rendelések megtekintése, státusz módosítása
+- **Kuponkezelés** – kuponok létrehozása, szerkesztése, törlése
+
+### 1.3. Alkalmazott technológiák
+
+| Technológia | Verzió | Szerepe |
+|---|---|---|
+| **React** | 19.2.0 | Frontend keretrendszer – egyoldalas alkalmazás (SPA) |
+| **Vite** | 7.2.4 | Build eszköz és fejlesztői szerver |
+| **React Router DOM** | 6.14.1 | Kliensoldali útvonalkezelés (routing) |
+| **PHP** | 8.x | Backend REST API – üzleti logika és adatbázis-kommunikáció |
+| **MySQL / MariaDB** | 10.x | Relációs adatbázis – termékek, felhasználók, rendelések tárolása |
+| **C# / ASP.NET** | – | Swagger API dokumentáció és kiegészítő backend |
+| **JWT** | – | JSON Web Token alapú hitelesítés (egyedi base64 + HMAC-SHA256) |
+| **EmailJS** | – | E-mail küldés kliensoldali integrációval (jelszó-visszaállítás) |
+| **CSS** | – | Egyedi stíluslapok reszponzív dizájnnal |
+| **JavaScript (ES6+)** | – | Kliensoldali programozási nyelv |
+| **Node.js** | 24.x | Futtatókörnyezet a frontend build-hez és teszteléshez |
+| **Apache (XAMPP)** | – | Webszerver a PHP backend kiszolgálásához |
+
+**Architektúra:** A projekt háromrétegű architektúrát követ:
+- **Frontend (kliens):** React SPA, amely REST API hívásokon keresztül kommunikál a backenddel
+- **Backend (szerver):** PHP REST API, amely JSON formátumban válaszol, JWT tokennel védi a védett végpontokat
+- **Adatbázis:** MySQL/MariaDB relációs adatbázis, amely tárolja a termékeket, felhasználókat, rendeléseket, véleményeket és kuponokat
+
+### 1.4. A csapat és munkamegosztás
+
+A projektet egy háromfős csapat készítette az alábbi munkamegosztással:
+
+| Csapattag | Felelősségi kör |
+|---|---|
+| **Kamecz Martin** | Frontend fejlesztés – React komponensek, felhasználói felület, reszponzív dizájn |
+| **Hegymegi-Kiss Ákos** | Adatbázis tervezés és kezelés, EmailJS integráció, PHP backend (közös fejlesztés) |
+| **Péterffy Dominika** | C# Swagger API fejlesztés, PHP backend (közös fejlesztés) |
+
+A PHP backend fejlesztése **Hegymegi-Kiss Ákos** és **Péterffy Dominika** közös munkája volt. A tesztelést **Hegymegi-Kiss Ákos** és **Péterffy Dominika** végezte.
+
+---
+
+## 2. Bevezetés a teszteléshez
 
 A Kisállat Webshop projekt egy teljes körű webes áruház, amely React frontend keretrendszert, PHP REST API backendet és C# Swagger API-t használ. A tesztelés célja a szoftver minőségének biztosítása, a hibák korai felismerése és a kód megbízhatóságának növelése.
 
@@ -58,9 +134,9 @@ A tesztek lefedik a projekt legfontosabb funkcióit: termékek böngészése, ko
 
 ---
 
-## 2. Tesztelési keretrendszer és környezet
+## 3. Tesztelési keretrendszer és környezet
 
-### 2.1. Használt technológiák
+### 3.1. Használt technológiák
 
 | Technológia | Verzió | Szerepe |
 |---|---|---|
@@ -74,7 +150,7 @@ A tesztek lefedik a projekt legfontosabb funkcióit: termékek böngészése, ko
 | **Vite** | 7.2.4 | Build eszköz és fejlesztői szerver |
 | **Node.js** | 24.x | Futtatókörnyezet |
 
-### 2.2. Tesztkörnyezet
+### 3.2. Tesztkörnyezet
 
 A tesztek jsdom környezetben futnak, amely egy böngésző DOM szimulációt biztosít Node.js-ben. Ez lehetővé teszi, hogy a React komponenseket valódi böngésző nélkül rendereljük és teszteljük.
 
@@ -86,7 +162,7 @@ npm run test
 
 Ez a `vitest run` parancsot hajtja végre, amely az összes `*.test.js` és `*.test.jsx` fájlt megkeresi a `tests/` mappában és lefuttatja azokat.
 
-### 2.3. Tesztfájlok elhelyezése
+### 3.3. Tesztfájlok elhelyezése
 
 A tesztek a projekt `tests/` mappájában találhatók:
 
@@ -111,9 +187,9 @@ tests/
 
 ---
 
-## 3. Tesztkonfigurációs fájlok
+## 4. Tesztkonfigurációs fájlok
 
-### 3.1. Vite konfiguráció – `vite.config.js`
+### 4.1. Vite konfiguráció – `vite.config.js`
 
 A Vitest a Vite build eszközbe integrálódik. A tesztbeállításokat a `vite.config.js` fájlban konfiguráltuk:
 
@@ -138,7 +214,7 @@ export default defineConfig({
 - A `setupFiles` a tesztek előtt lefutó inicializáló fájlt adja meg.
 - A `css: true` engedélyezi a CSS fájlok importálását a tesztek során.
 
-### 3.2. Tesztkörnyezet inicializálás – `setup.js`
+### 4.2. Tesztkörnyezet inicializálás – `setup.js`
 
 A `setup.js` fájl a tesztek előtt fut le, és inicializálja a böngésző API-kat, amelyek jsdom-ban nem érhetők el natívan:
 
@@ -191,7 +267,7 @@ beforeEach(() => {
 - A `vi.fn()` hívások lehetővé teszik, hogy a tesztek ellenőrizzék, hányszor és milyen paraméterekkel hívták meg ezeket a függvényeket.
 - A `beforeEach` biztosítja, hogy minden teszt tiszta állapotból indul.
 
-### 3.3. Package.json teszt szkriptek
+### 4.3. Package.json teszt szkriptek
 
 ```json
 {
@@ -211,11 +287,11 @@ beforeEach(() => {
 
 ---
 
-## 4. Egységtesztek (Unit tesztek)
+## 5. Egységtesztek (Unit tesztek)
 
 Az egységtesztek tiszta JavaScript függvényeket tesztelnek izoláltan, külső függőségek nélkül. Ezek a leggyorsabb tesztek, mivel nem igényelnek DOM renderelést vagy API hívásokat.
 
-### 4.1. API szolgáltatás tesztek – `apiService.test.js`
+### 5.1. API szolgáltatás tesztek – `apiService.test.js`
 
 Ez a tesztfájl az `apiService.js` modul két exportált segédfüggvényét teszteli.
 
@@ -336,7 +412,7 @@ describe('isAllowedAdminUser - Admin jogosultsag ellenorzes', () => {
 
 ---
 
-### 4.2. Akciós ár számítási logika – `ProductList.test.jsx` (részlet)
+### 5.2. Akciós ár számítási logika – `ProductList.test.jsx` (részlet)
 
 A webshopban ha az akciós ár üres vagy 0, akkor csak az eredeti ár jelenik meg a termékkártyán. Ha az akciós ár kisebb, mint az eredeti ár, akkor az eredeti ár áthúzva jelenik meg, mellette az akciós ár. Ez a logika a `getEffectivePrice` segédfüggvényen alapul.
 
@@ -398,11 +474,11 @@ describe('Akcios ar szamitas', () => {
 
 ---
 
-## 5. React komponens tesztek
+## 6. React komponens tesztek
 
 A React komponens tesztek azt ellenőrzik, hogy az egyes komponensek helyesen renderelődnek-e és a megfelelő tartalmat jelenítik-e meg. A tesztek során a külső függőségeket (API hívások, kontextusok) mock-oljuk, hogy a komponenseket izoláltan tesztelhessük.
 
-### 5.1. Főoldal komponens – `Home.test.jsx`
+### 6.1. Főoldal komponens – `Home.test.jsx`
 
 A főoldal a webshop nyitóoldala, amely megjeleníti a 6 állatkategóriát (Kutya, Macska, Rágcsáló, Hüllő, Madár, Hal), egy képes csúszkát (slider) és szűrési lehetőségeket.
 
@@ -485,7 +561,7 @@ describe('Fooldal komponens', () => {
 
 ---
 
-### 5.2. Fejléc komponens – `Header.test.jsx`
+### 6.2. Fejléc komponens – `Header.test.jsx`
 
 A fejléc a webshop legfontosabb navigációs eleme. Tartalmazza a logót, a kereső mezőt, a kategória navigációt, valamint a kosár, kedvencek és bejelentkezés ikonokat.
 
@@ -577,7 +653,7 @@ describe('Fejlec komponens', () => {
 
 ---
 
-### 5.3. Lábléc komponens – `Footer.test.jsx`
+### 6.3. Lábléc komponens – `Footer.test.jsx`
 
 A lábléc a webshop alján megjelenő információs sáv, amely elérhetőségeket, linkeket és szerzői jogi információkat tartalmaz.
 
@@ -620,7 +696,7 @@ describe('Lablec komponens', () => {
 
 ---
 
-### 5.4. Kosár komponens – `Cart.test.jsx`
+### 6.4. Kosár komponens – `Cart.test.jsx`
 
 A kosár komponens a felhasználó által kiválasztott termékeket jeleníti meg, lehetővé téve a mennyiség módosítását, törlést és a rendelés leadását.
 
@@ -705,7 +781,7 @@ describe('Kosar komponens', () => {
 
 ---
 
-### 5.5. Rendelések komponens – `Orders.test.jsx`
+### 6.5. Rendelések komponens – `Orders.test.jsx`
 
 A rendelések oldal a bejelentkezett felhasználó korábbi rendeléseit jeleníti meg, a rendelésszámmal, összeggel, státusszal és a rendelt termékek részleteivel.
 
@@ -794,7 +870,7 @@ describe('Rendelesek komponens', () => {
 
 ---
 
-### 5.6. Kategória oldal komponens – `CategoryPage.test.jsx`
+### 6.6. Kategória oldal komponens – `CategoryPage.test.jsx`
 
 A kategória oldal egy dinamikus komponens, amely az adatbázisból tölti be az alkategóriákat. Például a „Kutya" kategória oldal megjeleníti a Pórázok, Tálak, Hámok, Bolhaírtók stb. alkategóriákat.
 
@@ -931,7 +1007,7 @@ describe('Kategoria oldal', () => {
 
 ---
 
-### 5.7. Terméklista komponens – `ProductList.test.jsx`
+### 6.7. Terméklista komponens – `ProductList.test.jsx`
 
 A terméklista komponens egy adott alkategória termékeit jeleníti meg. Ez a webshop egyik legösszetettebb komponense, amely tartalmaz rendezést, szűrést, kosárba helyezést és kedvencek kezelést.
 
@@ -1057,7 +1133,7 @@ describe('Termeklista komponens', () => {
 
 ---
 
-### 5.8. Admin elrendezés komponens – `AdminLayout.test.jsx`
+### 6.8. Admin elrendezés komponens – `AdminLayout.test.jsx`
 
 Az admin elrendezés a webshop adminisztrációs felületének kerete. Csak bejelentkezett admin felhasználók férhetnek hozzá. A komponens különböző állapotokat kezel: nem bejelentkezett, nem admin, és admin felhasználó.
 
@@ -1170,11 +1246,11 @@ describe('Admin elrendezes', () => {
 
 ---
 
-## 6. React kontextus tesztek
+## 7. React kontextus tesztek
 
 A React kontextus tesztek az alkalmazás állapotkezelő rétegét tesztelik. A webshop három fő kontextust használ: Kosár (CartContext), Hitelesítés (AuthContext) és Kedvencek (FavoritesContext).
 
-### 6.1. Kosár kontextus – `CartContext.test.jsx`
+### 7.1. Kosár kontextus – `CartContext.test.jsx`
 
 A kosár kontextus felelős a kosár állapotának kezeléséért: termékek hozzáadása, eltávolítása, mennyiség módosítása és a kosár ürítése. Az állapot localStorage-ban perzisztálódik.
 
@@ -1303,7 +1379,7 @@ describe('Kosar kontextus', () => {
 
 ---
 
-### 6.2. Hitelesítés kontextus – `AuthContext.test.jsx`
+### 7.2. Hitelesítés kontextus – `AuthContext.test.jsx`
 
 A hitelesítés kontextus felelős a felhasználó bejelentkezéséért, regisztrációjáért és kijelentkezéséért. Az állapot tartalmazza a felhasználó adatait, a bejelentkezési státuszt és az esetleges hibaüzeneteket.
 
@@ -1441,7 +1517,7 @@ describe('Hitelesites kontextus', () => {
 
 ---
 
-### 6.3. Kedvencek kontextus – `FavoritesContext.test.jsx`
+### 7.3. Kedvencek kontextus – `FavoritesContext.test.jsx`
 
 A kedvencek kontextus lehetővé teszi a felhasználók számára, hogy termékeket jelöljenek meg kedvencként. A kedvencek listája localStorage-ban perzisztálódik, így az oldal újratöltése után is megmarad.
 
@@ -1548,11 +1624,11 @@ describe('Kedvencek kontextus', () => {
 
 ---
 
-## 7. Integrációs tesztek – Backend REST API
+## 8. Integrációs tesztek – Backend REST API
 
 Az integrációs tesztek az éles szerveren (kisallatwebshopproject.hu) futó PHP REST API végpontokat tesztelik valódi HTTP kérésekkel. Ezek a tesztek nem használnak mock-ot – a `fetch()` függvény az igazi szerverrel kommunikál.
 
-### 7.1. Kategóriák API
+### 8.1. Kategóriák API
 
 A kategóriák API a webshop állatkategóriáit (Kutya, Macska, Rágcsáló, Hüllő, Madár, Hal) és azok alkategóriáit (Tápok, Pórázok, Játékok stb.) szolgálja ki.
 
@@ -1613,7 +1689,7 @@ describe('Kategoriak API - elo szerver', () => {
 
 ---
 
-### 7.2. Termékek API
+### 8.2. Termékek API
 
 A termékek API a webshop összes termékét szolgálja ki, támogatja a keresést és a kategória szerinti szűrést.
 
@@ -1689,7 +1765,7 @@ describe('Termekek API - elo szerver', () => {
 
 ---
 
-### 7.3. Vélemények API
+### 8.3. Vélemények API
 
 A vélemények API a termékekhez írt véleményeket és a közösségi fal bejegyzéseit szolgálja ki.
 
@@ -1734,7 +1810,7 @@ describe('Velemenyek API - elo szerver', () => {
 
 ---
 
-### 7.4. Kuponok API
+### 8.4. Kuponok API
 
 A kuponok API a kedvezménykuponokat kezeli, beleértve a hűségkuponokat is.
 
@@ -1760,7 +1836,7 @@ describe('Kuponok API - elo szerver', () => {
 
 ---
 
-### 7.5. Hitelesítés API
+### 8.5. Hitelesítés API
 
 A hitelesítés API a felhasználói bejelentkezést, regisztrációt és a jogosultságellenőrzést kezeli. JWT (JSON Web Token) alapú hitelesítést használ.
 
@@ -1811,9 +1887,9 @@ describe('Hitelesites API - elo szerver', () => {
 
 ---
 
-## 8. Teszteredmények összesítése
+## 9. Teszteredmények összesítése
 
-### 8.1. Futtatási eredmény
+### 9.1. Futtatási eredmény
 
 ```
  ✓ tests/apiService.test.js          (10 teszt)  ✔ SIKERES
@@ -1835,7 +1911,7 @@ describe('Hitelesites API - elo szerver', () => {
  Futási idő:      7.57 másodperc
 ```
 
-### 8.2. Összesítő táblázat típusonként
+### 9.2. Összesítő táblázat típusonként
 
 | Teszttípus | Fájlok | Tesztek | Sikeres | Sikertelen |
 |---|---|---|---|---|
@@ -1845,7 +1921,7 @@ describe('Hitelesites API - elo szerver', () => {
 | Integrációs teszt (API) | 1 | 16 | 16 | 0 |
 | **Összesen** | **14** | **77** | **77** | **0** |
 
-### 8.3. Lefedettség komponensenként
+### 9.3. Lefedettség komponensenként
 
 | Komponens / Modul | Tesztelt funkciók |
 |---|---|
@@ -1865,7 +1941,7 @@ describe('Hitelesites API - elo szerver', () => {
 
 ---
 
-## 9. Összegzés
+## 10. Összegzés
 
 A Kisállat Webshop projekt tesztelése során összesen **77 tesztet** írtunk és futtattunk le sikeresen, **14 tesztfájlban**. A tesztek négy különböző szinten fedik le az alkalmazást:
 
