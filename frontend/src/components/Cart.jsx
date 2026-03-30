@@ -114,11 +114,14 @@ const Cart = () => {
           </div>
         ))}
 
-        <div style={{ marginTop: 20, display: 'flex', gap: 8, alignItems: 'center' }}>
-          <input value={couponCode} onChange={(e) => setCouponCode(e.target.value)} placeholder="Kupon kod" style={{ flex: 1 }} />
-          <button onClick={handleApplyCoupon} className="btn-secondary">Alkalmazas</button>
+        <div style={{ marginTop: 20, padding: 16, background: 'linear-gradient(135deg, rgba(99,102,241,0.06), rgba(139,92,246,0.06))', borderRadius: 12, border: '1px dashed rgba(99,102,241,0.3)' }}>
+          <p style={{ margin: '0 0 8px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent-primary)' }}>🎟️ Van kupon kodod?</p>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <input value={couponCode} onChange={(e) => setCouponCode(e.target.value)} placeholder="Ird be a kupon kododat..." style={{ flex: 1, padding: '10px 14px', borderRadius: 10, border: '2px solid rgba(99,102,241,0.2)', fontSize: '0.95rem', fontWeight: 600 }} />
+            <button onClick={handleApplyCoupon} style={{ padding: '10px 20px', borderRadius: 10, border: 'none', background: 'var(--accent-primary, #6366f1)', color: '#fff', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>Bevaltas</button>
+          </div>
+          {couponMsg && <p style={{ marginTop: 8, fontSize: '0.85rem', fontWeight: 600, color: couponDiscount > 0 ? '#059669' : '#ef4444' }}>{couponMsg}</p>}
         </div>
-        {couponMsg && <p style={{ marginTop: 8, fontSize: '0.9rem', fontWeight: 600, color: couponDiscount > 0 ? '#059669' : '#ef4444' }}>{couponMsg}</p>}
 
         <div style={{ marginTop: 20, textAlign: 'right', padding: '16px 0 0', borderTop: '2px solid rgba(15,23,42,0.06)' }}>
           {couponDiscount > 0 && <p style={{ color: '#059669', fontWeight: 600 }}>Kedvezmeny: -{Math.round(couponDiscount).toLocaleString('hu-HU')} Ft</p>}

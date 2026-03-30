@@ -26,6 +26,7 @@ const Footer = () => {
             <Link to="/about" style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none' }}>Rolunk</Link>
             <Link to="/gallery" style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none' }}>Galeria</Link>
             <Link to="/tips" style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none' }}>Tippek</Link>
+            <Link to="/contact" style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none' }}>Kapcsolat</Link>
           </div>
         </div>
       </div>

@@ -4,7 +4,38 @@ import { ordersAPI } from '../api/apiService';
 import { useNavigate } from 'react-router-dom';
 
 const statusColors = { uj: '#3b82f6', feldolgozas: '#f59e0b', fizetve: '#8b5cf6', kesz: '#22c55e', storno: '#ef4444' };
-const statusLabels = { uj: 'Uj', feldolgozas: 'Feldolgozas', fizetve: 'Fizetve', kesz: 'Kesz', storno: 'Storno' };
+const statusLabels = { uj: 'Uj', feldolgozas: 'Feldolgozas alatt', fizetve: 'Fizetve', kesz: 'Kiszallitva', storno: 'Stornozva' };
+const statusSteps = ['uj', 'feldolgozas', 'fizetve', 'kesz'];
+const statusStepLabels = { uj: 'Leadva', feldolgozas: 'Feldolgozas', fizetve: 'Fizetve', kesz: 'Kiszallitva' };
+
+const OrderTimeline = ({ status }) => {
+  if (status === 'storno') return (
+    <div style={{ display:'flex', alignItems:'center', gap:8, padding:'12px 0' }}>
+      <div style={{ width:28, height:28, borderRadius:'50%', background:'#ef4444', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.8rem', fontWeight:700 }}>✕</div>
+      <span style={{ fontWeight:600, color:'#ef4444', fontSize:'0.9rem' }}>Rendeles stornozva</span>
+    </div>
+  );
+  const currentIdx = statusSteps.indexOf(status);
+  return (
+    <div style={{ display:'flex', alignItems:'center', gap:0, padding:'12px 0', overflowX:'auto' }}>
+      {statusSteps.map((step, i) => {
+        const done = i <= currentIdx;
+        const isLast = i === statusSteps.length - 1;
+        return (
+          <div key={step} style={{ display:'flex', alignItems:'center', flex: isLast ? 'none' : 1 }}>
+            <div style={{ display:'flex', flexDirection:'column', alignItems:'center', minWidth:60 }}>
+              <div style={{ width:28, height:28, borderRadius:'50%', background: done ? statusColors[step] : '#e5e7eb', color: done ? '#fff' : '#9ca3af', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.75rem', fontWeight:700, transition:'all 300ms' }}>
+                {done ? '✓' : i + 1}
+              </div>
+              <span style={{ fontSize:'0.7rem', fontWeight:600, color: done ? statusColors[step] : '#9ca3af', marginTop:4, whiteSpace:'nowrap' }}>{statusStepLabels[step]}</span>
+            </div>
+            {!isLast && <div style={{ flex:1, height:3, background: i < currentIdx ? statusColors[statusSteps[i+1]] : '#e5e7eb', borderRadius:2, minWidth:20, transition:'all 300ms' }} />}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 const Orders = () => {
   const { isAuthenticated } = useAuth();
@@ -71,8 +102,11 @@ const Orders = () => {
                       <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>Reszletek betoltese...</p>
                     ) : detail ? (
                       <>
+                        {/* Statusz idovonal */}
+                        <OrderTimeline status={order.statusz} />
+
                         {/* Order items */}
-                        <h4 style={{ margin: '0 0 10px', fontSize: '0.95rem' }}>Tetelek</h4>
+                        <h4 style={{ margin: '12px 0 10px', fontSize: '0.95rem' }}>Tetelek</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 16 }}>
                           {(detail.tetelek || []).map((t, i) => (
                             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'rgba(0,0,0,0.02)', borderRadius: 8 }}>

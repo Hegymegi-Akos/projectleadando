@@ -4,7 +4,7 @@ import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useFavorites } from '../contexts/FavoritesContext';
 import { useTheme } from '../contexts/ThemeContext';
-import { isAllowedAdminUser } from '../api/apiService';
+import { isAllowedAdminUser, productsAPI, resolveMediaUrl } from '../api/apiService';
 
 const Header = () => {
   const { getTotalItems } = useCart();
@@ -16,6 +16,8 @@ const Header = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [openMenu, setOpenMenu] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -37,11 +39,26 @@ const Header = () => {
     return () => { document.body.style.overflow = ''; };
   }, [mobileNav]);
 
+  // Elo kereses - gepeles kozben talalatok
+  useEffect(() => {
+    if (searchTerm.trim().length < 2) { setSuggestions([]); setShowSuggestions(false); return; }
+    const timer = setTimeout(async () => {
+      try {
+        const data = await productsAPI.search(searchTerm.trim());
+        const results = Array.isArray(data) ? data : (data.products || []);
+        setSuggestions(results.slice(0, 5));
+        setShowSuggestions(results.length > 0);
+      } catch { setSuggestions([]); }
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
       setMobileNav(false);
+      setShowSuggestions(false);
     }
   };
 
@@ -57,9 +74,25 @@ const Header = () => {
         <div className="container header-inner">
           <div className="header-left">
             <h1 className="site-title"><Link to="/">Kisallat webshop</Link></h1>
-            <form onSubmit={handleSearch} className="header-search desktop-only" style={{ flex: 1, maxWidth: 400 }}>
-              <input className="search-input" aria-label="Kereses" placeholder="Kereses (tap, poraz...)" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+            <form onSubmit={handleSearch} className="header-search desktop-only" style={{ flex: 1, maxWidth: 400, position: 'relative' }}>
+              <input className="search-input" aria-label="Kereses" placeholder="Kereses (tap, poraz...)" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} onFocus={() => suggestions.length > 0 && setShowSuggestions(true)} onBlur={() => setTimeout(() => setShowSuggestions(false), 200)} />
               <button type="submit" className="search-btn">Keres</button>
+              {showSuggestions && (
+                <div style={{ position:'absolute', top:'100%', left:0, right:0, background:'var(--surface-bg, #fff)', borderRadius:'0 0 12px 12px', boxShadow:'0 8px 24px rgba(0,0,0,0.15)', zIndex:100, overflow:'hidden' }}>
+                  {suggestions.map(p => (
+                    <div key={p.id} onClick={() => { navigate(`/product/${p.id}`); setShowSuggestions(false); setSearchTerm(''); }} style={{ display:'flex', alignItems:'center', gap:10, padding:'10px 14px', cursor:'pointer', borderBottom:'1px solid rgba(0,0,0,0.05)', transition:'background 150ms' }} onMouseEnter={e => e.currentTarget.style.background='rgba(59,130,246,0.06)'} onMouseLeave={e => e.currentTarget.style.background='transparent'}>
+                      <img src={resolveMediaUrl(p.fo_kep)} alt={p.nev} style={{ width:36, height:36, objectFit:'cover', borderRadius:6 }} onError={e => { e.currentTarget.onerror=null; e.currentTarget.src='/images/kutya.png'; }} />
+                      <div style={{ flex:1, minWidth:0 }}>
+                        <div style={{ fontWeight:600, fontSize:'0.85rem', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{p.nev}</div>
+                        <div style={{ fontSize:'0.8rem', fontWeight:700, color:'var(--accent-primary)' }}>{(Number(p.akcios_ar) > 0 && Number(p.akcios_ar) < Number(p.ar) ? Number(p.akcios_ar) : Number(p.ar)).toLocaleString('hu-HU')} Ft</div>
+                      </div>
+                    </div>
+                  ))}
+                  <div onClick={() => { navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`); setShowSuggestions(false); }} style={{ padding:'10px 14px', textAlign:'center', fontSize:'0.85rem', fontWeight:600, color:'var(--accent-primary)', cursor:'pointer' }}>
+                    Osszes talalat megtekintese
+                  </div>
+                </div>
+              )}
             </form>
           </div>
 
@@ -68,6 +101,7 @@ const Header = () => {
               <li><Link className="klink" to="/">Kezdolap</Link></li>
               <li><Link className="klink" to="/about">Rolunk</Link></li>
               <li><Link className="klink" to="/tips">Tippek</Link></li>
+              <li><Link className="klink" to="/contact">Kapcsolat</Link></li>
               {!isAuthenticated && (
                 <li><Link className="klink auth-btn" to="/auth">Bejelentkezes</Link></li>
               )}
@@ -94,6 +128,7 @@ const Header = () => {
                           <div className="dropdown-divider" />
                         </>
                       )}
+                      <button onClick={() => navTo('/messages')} className="dropdown-item">Uzeneteim</button>
                       <button onClick={() => navTo('/orders')} className="dropdown-item">Rendeleseim</button>
                       <button onClick={() => navTo('/coupons')} className="dropdown-item">Kuponjaim</button>
                       <button onClick={() => navTo('/wall')} className="dropdown-item">Fal & Velemenyek</button>
@@ -110,8 +145,12 @@ const Header = () => {
                 </Link>
               </li>
               <li>
-                <button onClick={toggleDarkMode} className="klink theme-toggle" title={darkMode ? 'Vilagos mod' : 'Sotet mod'}>
-                  {darkMode ? 'Vilagos' : 'Sotet'}
+                <button onClick={toggleDarkMode} className="klink theme-toggle" title={darkMode ? 'Vilagos mod' : 'Sotet mod'} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  {darkMode ? (
+                    <><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Vilagos</>
+                  ) : (
+                    <><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Sotet</>
+                  )}
                 </button>
               </li>
               <li>
@@ -158,6 +197,7 @@ const Header = () => {
               <button onClick={() => navTo('/tips')} className="mobile-nav-item">Tippek</button>
               <button onClick={() => navTo('/gallery')} className="mobile-nav-item">Galeria</button>
               <button onClick={() => navTo('/wall')} className="mobile-nav-item">Fal & Velemenyek</button>
+              <button onClick={() => navTo('/contact')} className="mobile-nav-item">Kapcsolat</button>
             </div>
 
             {isAuthenticated && (
@@ -167,6 +207,7 @@ const Header = () => {
                     <strong>{user?.felhasznalonev}</strong>
                     <span>{user?.email}</span>
                   </div>
+                  <button onClick={() => navTo('/messages')} className="mobile-nav-item">Uzeneteim</button>
                   <button onClick={() => navTo('/orders')} className="mobile-nav-item">Rendeleseim</button>
                   <button onClick={() => navTo('/coupons')} className="mobile-nav-item">Kuponjaim</button>
                 </div>
